@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buscador de resoluciones</title>
+<meta name="description" content="Buscador por significado sobre resoluciones de la Universidad del Valle. Trabajo de grado de Mateo Echeverry y Camilo Rebellón.">
+<link rel="icon" href="icono.svg">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header><div class="ancho">
+  <h1>Buscador de resoluciones</h1>
+  <p class="bajada">Encuentra resoluciones de la Universidad del Valle por la cercanía de significado con lo que usted escribe.</p>
+  <p class="credito">Trabajo de grado de <strong>Mateo Echeverry Correa</strong> y <strong>Camilo Rebellón Girón</strong>, Universidad del Valle, sede Tuluá, 2021. Dirigido por Carlos Andrés Delgado Saavedra.</p>
+</div></header>
+<main class="ancho">
+<form id="formulario" class="caja">
+    <p class="fila"><label for="consulta">Qué busca</label><input id="consulta" type="search" autocomplete="off" required><button class="principal">Buscar</button></p>
+    <p class="fila"><label>Modelo <select id="modelo"></select></label><label class="fila"><input type="checkbox" id="propias" checked> Incluir las palabras que escribí</label></p>
+    <p class="fila" id="ejemplos"><span>Ejemplos:</span></p>
+  </form>
+  <p id="estado" role="status"></p>
+  <details id="terminos" class="caja" hidden><summary>Términos parecidos que también se buscaron</summary><ul id="lista-terminos"></ul></details>
+  <ul id="resultados"></ul>
+  <p><button type="button" id="mas" hidden>Mostrar más</button></p>
+  <section aria-labelledby="t-prec"><h2 id="t-prec">Precisión según sus votos</h2>
+    <p>La precisión es la parte de los votos que fue positiva. Los votos quedan en este navegador.</p>
+    <div class="desliza"><table><thead><tr><th>Modelo</th><th class="n">Votos</th><th class="n">Positivos</th><th class="n">Precisión</th></tr></thead><tbody id="precision"></tbody></table></div>
+    <p><button type="button" id="borrar">Borrar mis votos</button></p>
+    <p>En el trabajo, con los votos de los participantes, la precisión fue de 0,66 con Word2VCbow, 0,64 con Word2V y 0,59 con Word2VSkip.</p></section>
+</main>
+<footer><div class="ancho">
+  <p>Las resoluciones se leyeron con reconocimiento de caracteres y algunas palabras quedaron mal leídas. El documento que vale es el PDF de cada resolución.</p>
+  <p><a href="https://github.com/cardel-trabajos-de-grado/C27-AplicativoTesis">Aplicación original</a> · <a href="https://github.com/cardel-trabajos-de-grado/C27-PLNTesis">Procesamiento de los textos</a> · <a href="https://github.com/cardel-trabajos-de-grado/C27-resoluciones-web">Código de esta página</a> · <a href="https://cardel.github.io/proyectos.html">Otros trabajos dirigidos</a></p>
+</div></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
