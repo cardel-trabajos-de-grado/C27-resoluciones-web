@@ -7,7 +7,7 @@ Encuentra resoluciones de la Universidad del Valle por la cercanía de significa
 | | |
 |---|---|
 | Trabajo de grado | Desarrollo de un prototipo para el acceso a la información contenida en las resoluciones expedidas por la Universidad del Valle |
-| Autores | Mateo Echeverry Correa y Camilo Rebellón Girón |
+| Autores | Camilo Rebellón Girón y Mateo Echeverry Correa |
 | Director | Carlos Andrés Delgado Saavedra |
 | Universidad y programa | Universidad del Valle, sede Tuluá. Ingeniería de Sistemas |
 | Año | 2021 |
@@ -31,7 +31,7 @@ Los vectores se guardan con un byte por componente. Las pruebas comparan los res
 
 - **Umbral.** Aquí cada término se compara con su propia similitud. El original la leía de otra lista.
 - **Palabras de la consulta.** También se buscan, y van primero. Se puede desactivar.
-- **Nombres de personas.** Se quitaron del vocabulario y de las palabras clave. Los homenajes aparecen como "Reconocimiento a una persona".
+- **Nombres de personas.** Se quitaron del vocabulario y de las palabras clave. Los homenajes aparecen como "Reconocimiento a una persona". Dos cátedras y un plan de becas conservan su nombre oficial.
 - **Errores de lectura.** Algunas palabras mal reconocidas se corrigieron. En trece resoluciones el asunto es ilegible.
 - **Votos.** Quedan en el navegador de cada persona.
 
