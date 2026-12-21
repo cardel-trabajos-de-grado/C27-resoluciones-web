@@ -15,6 +15,13 @@
   <p class="credito">Trabajo de grado de <strong>Camilo Rebellón Girón</strong> y <strong>Mateo Echeverry Correa</strong>, Universidad del Valle, sede Tuluá, 2021. Dirigido por Carlos Andrés Delgado Saavedra.</p>
 </div></header>
 <main class="ancho">
+<nav class="fila" aria-label="Secciones">
+  <button type="button" data-vista="v-buscador">Buscador</button>
+  <button type="button" data-vista="v-problema">El problema</button>
+  <button type="button" data-vista="v-proceso">Cómo se hizo</button>
+  <button type="button" data-vista="v-resultados">Resultados</button>
+</nav>
+<div id="v-buscador">
 <form id="formulario" class="caja">
     <p class="fila"><label for="consulta">Qué busca</label><input id="consulta" type="search" autocomplete="off" required><button class="principal">Buscar</button></p>
     <p class="fila"><label>Modelo <select id="modelo"></select></label><label class="fila"><input type="checkbox" id="propias" checked> Incluir las palabras que escribí</label></p>
@@ -26,11 +33,74 @@
   <p><button type="button" id="mas" hidden>Mostrar más</button></p>
   <section aria-labelledby="t-prec"><h2 id="t-prec">Precisión según sus votos</h2>
     <p>La precisión es la parte de los votos que fue positiva. Los votos quedan en este navegador.</p>
-    <div class="desliza"><table><thead><tr><th>Modelo</th><th class="n">Votos</th><th class="n">Positivos</th><th class="n">Precisión</th></tr></thead><tbody id="precision"></tbody></table></div>
+    <div class="desliza" tabindex="0" role="region" aria-label="Precisión según sus votos"><table><thead><tr><th>Modelo</th><th class="n">Votos</th><th class="n">Positivos</th><th class="n">Precisión</th></tr></thead><tbody id="precision"></tbody></table></div>
     <p><button type="button" id="borrar">Borrar mis votos</button></p>
     <p>En el trabajo, con los votos de los participantes, la precisión fue de 0,66 con Word2VCbow, 0,64 con Word2V y 0,59 con Word2VSkip.</p></section>
+</div>
+<div id="v-problema" hidden>
+  <h2>El problema</h2>
+  <p class="texto">La Universidad del Valle publica en resoluciones las decisiones sobre matrículas, calendario, homologaciones y otros trámites. Cuando se hizo el trabajo había unas 8000. Cada una se identifica por un número, y para saber cuál sirve hay que abrirla.</p>
+  <div class="dos"><section class="caja"><h3>Lo que respondieron los estudiantes</h3>
+    <ul class="barras">
+    <li><span>Ha tenido dudas con procesos académicos</span><span class="riel"><span style="width:62.2%"></span></span><b>62,2 %</b></li>
+    <li><span>Consultó una resolución para resolverlas, o lo hizo su coordinador</span><span class="riel"><span style="width:32.4%"></span></span><b>32,4 %</b></li>
+    <li><span>Tuvo que acudir a otro funcionario</span><span class="riel"><span style="width:27%"></span></span><b>27 %</b></li>
+    <li><span>Cree que ayudaría un asistente de búsqueda</span><span class="riel"><span style="width:94.4%"></span></span><b>94,4 %</b></li>
+    </ul>
+    <p class="suave">El documento no indica cuántos estudiantes respondieron.</p></section>
+  <section class="caja"><h3>Lo que dijeron quienes los atienden</h3>
+    <ul><li>Dos coordinadores académicos calificaron con 4 y 3 la dificultad de encontrar una resolución, donde 5 es muy difícil.</li>
+    <li>Ambos las consultan cuando les llega un caso poco común.</li>
+    <li>El secretario académico tenía su propio archivo, hecho a mano. Buscar en él le tomaba tiempo, porque es difícil recordar el nombre exacto de cada resolución.</li></ul></section></div>
+</div>
+<div id="v-proceso" hidden>
+  <h2>Cómo se hizo</h2>
+  <ol class="texto pasos">
+    <li><strong>Reunir.</strong> Los autores descargaron más de 6000 resoluciones de los sitios de la universidad. Escogieron 260 de tema académico que afectaban a la sede Tuluá o a Ingeniería.</li>
+    <li><strong>Leer.</strong> Unas eran digitales y otras estaban escaneadas o escritas a máquina. Todas pasaron por Tesseract, un programa que reconoce el texto de una imagen.</li>
+    <li><strong>Limpiar.</strong> Quitaron números, símbolos y palabras que no aportan al tema.</li>
+    <li><strong>Resumir.</strong> El servicio Watson de IBM extrajo las palabras clave de cada resolución.</li>
+    <li><strong>Entrenar.</strong> Word2Vec aprende qué palabras aparecen en contextos parecidos. Probaron sus dos variantes, CBOW y skip-gram, con 2800 combinaciones de parámetros cada una.</li>
+    <li><strong>Escoger.</strong> Compararon los modelos con diez palabras, como <em>matrícula</em> o <em>reingreso</em>, y contaron cuántos de sus términos cercanos eran los esperados.</li>
+    <li><strong>Probar.</strong> Pusieron tres modelos en una aplicación web hecha con Django. Los participantes buscaron y votaron si cada resultado les servía.</li>
+  </ol>
+  <h2>Los temas de las resoluciones</h2>
+  <p class="texto">Los autores leyeron las resoluciones y las agruparon en seis temas. Algunos se cruzan: el reingreso, por ejemplo, también es parte de las admisiones. Escoja uno para buscarlo. Si el modelo no conoce esa palabra, se busca con otra cercana.</p>
+  <div class="temas">
+    <div class="caja"><h3>Derechos de los estudiantes</h3><p class="fila"><button type="button" data-buscar="monitorías">Monitorías</button><button type="button" data-buscar="intercambio">Intercambio</button><button type="button" data-buscar="asamblea estudiantil">Asamblea estudiantil</button><button type="button" data-buscar="examen de proficiencia">Examen de proficiencia</button><button type="button" data-buscar="reingreso">Reingreso</button><button type="button" data-buscar="equivalencias">Homologación</button><button type="button" data-buscar="amnistía académica">Amnistía</button></p></div>
+    <div class="caja"><h3>Deberes de los estudiantes</h3><p class="fila"><button type="button" data-buscar="evaluaciones">Evaluaciones</button><button type="button" data-buscar="calificaciones">Calificaciones</button></p></div>
+    <div class="caja"><h3>Matrícula financiera</h3><p class="fila"><button type="button" data-buscar="subsidios">Ayudas económicas</button><button type="button" data-buscar="subsidios estudiantes">Bono estudiantil</button></p></div>
+    <div class="caja"><h3>Admisiones</h3><p class="fila"><button type="button" data-buscar="reinsercion">Posconflicto</button><button type="button" data-buscar="afrocolombianas">Afrocolombianos</button><button type="button" data-buscar="indígenas">Indígenas</button><button type="button" data-buscar="calendario">Calendario</button><button type="button" data-buscar="ingreso">Ingreso</button></p></div>
+    <div class="caja"><h3>Titulación</h3><p class="fila"><button type="button" data-buscar="grado">Grado</button><button type="button" data-buscar="grado título">Grado póstumo</button><button type="button" data-buscar="título equivalencias">Homologación de título</button><button type="button" data-buscar="título">Validación de título</button></p></div>
+    <div class="caja"><h3>Programa académico</h3><p class="fila"><button type="button" data-buscar="oferta académica">Oferta académica</button><button type="button" data-buscar="estructura curricular">Estructura curricular</button><button type="button" data-buscar="trabajo de grado">Trabajo de grado</button></p></div>
+  </div>
+</div>
+<div id="v-resultados" hidden>
+  <h2>Resultados</h2>
+  <div class="dos"><section class="caja"><h3>Los tres modelos</h3>
+    <div class="desliza" tabindex="0" role="region" aria-label="Los tres modelos"><table><thead><tr><th>Modelo</th><th class="n">Votos</th><th class="n">Precisión</th><th class="n">Preferido</th></tr></thead><tbody>
+      <tr><td>Word2VCbow</td><td class="n">1004</td><td class="n">0,66</td><td class="n">51,4 %</td></tr>
+      <tr><td>Word2V</td><td class="n">869</td><td class="n">0,64</td><td class="n">24,3 %</td></tr>
+      <tr><td>Word2VSkip</td><td class="n">700</td><td class="n">0,59</td><td class="n">24,3 %</td></tr></tbody></table></div>
+    <p>La precisión es la parte de los votos que fue positiva.</p>
+    <p>Con las diez palabras de prueba había ganado skip-gram: 6,9 aciertos en promedio, frente a 6,2 del mejor CBOW. Con las búsquedas de los participantes ganó CBOW. Los autores lo atribuyen a que las consultas tenían varias palabras.</p></section>
+  <section class="caja"><h3>Lo que opinaron 37 participantes</h3>
+    <ul class="barras">
+    <li><span>La volvería a usar</span><span class="riel"><span style="width:97.3%"></span></span><b>97,3 %</b></li>
+    <li><span>La interfaz es clara</span><span class="riel"><span style="width:97.3%"></span></span><b>97,3 %</b></li>
+    <li><span>Es fácil de usar (4 o 5 de 5)</span><span class="riel"><span style="width:91.9%"></span></span><b>91,9 %</b></li>
+    <li><span>Los resultados eran del tema buscado</span><span class="riel"><span style="width:81.1%"></span></span><b>81,1 %</b></li>
+    <li><span>Los resultados fueron muy generales</span><span class="riel"><span style="width:43.2%"></span></span><b>43,2 %</b></li>
+    </ul></section></div>
+  <h2>Lo que concluyeron</h2>
+  <ul class="texto"><li>Un buscador que reúna las resoluciones podría ayudar con el problema.</li>
+    <li>La calidad del modelo depende de preparar bien los textos. Los errores de lectura de los documentos escaneados bajaron la precisión.</li></ul>
+  <h2>Lo que propusieron para después</h2>
+  <ul class="texto"><li>Agregar y administrar resoluciones desde la aplicación.</li><li>Incluir actas y otros documentos.</li><li>Mejorar la lectura de los escaneados.</li><li>Comparar con modelos más recientes.</li><li>Generar resúmenes que orienten la búsqueda.</li></ul>
+</div>
 </main>
 <footer><div class="ancho">
+  <p>Las cifras de las encuestas y de los modelos son del documento del trabajo de grado (2021).</p>
   <p>Las resoluciones se leyeron con reconocimiento de caracteres y algunas palabras quedaron mal leídas. El documento que vale es el PDF de cada resolución.</p>
   <p><a href="https://github.com/cardel-trabajos-de-grado/C27-AplicativoTesis">Aplicación original</a> · <a href="https://github.com/cardel-trabajos-de-grado/C27-PLNTesis">Procesamiento de los textos</a> · <a href="https://github.com/cardel-trabajos-de-grado/C27-resoluciones-web">Código de esta página</a> · <a href="https://cardel.github.io/proyectos.html">Otros trabajos dirigidos</a></p>
 </div></footer>

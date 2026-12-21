@@ -1,5 +1,6 @@
-import { $, crear, boton } from "./comun.js";
+import { $, crear, boton, vistas } from "./comun.js";
 import { MODELOS, armarModelo, buscar, enlacePDF, prepararDocumentos, separar } from "./buscador.js";
+const mostrar = vistas();
 const CLAVE = "resoluciones-votos", POR_PAGINA = 15, listos = {};
 let votos = {}, actual = null, visibles = 0;
 try { votos = JSON.parse(localStorage.getItem(CLAVE)) ?? {}; } catch { votos = {}; }
@@ -42,4 +43,5 @@ $("formulario").onsubmit = hacer; $("modelo").onchange = $("propias").onchange =
 $("mas").onclick = () => { const desde = visibles; masResultados(); $("resultados").children[desde]?.querySelector("a").focus(); };
 $("ejemplos").append(...["reingreso y traslado", "exención de matrícula", "trabajo de grado", "semilleros de investigación"].map((t) => boton(t, () => { $("consulta").value = t; hacer(); })));
 $("borrar").onclick = () => { votos = {}; try { localStorage.removeItem(CLAVE); } catch { /* sin almacenamiento */ } precision(); for (const b of document.querySelectorAll(".voto button")) b.setAttribute("aria-pressed", false); };
+for (const b of document.querySelectorAll("[data-buscar]")) b.onclick = () => { $("consulta").value = b.dataset.buscar; mostrar("v-buscador"); $("consulta").focus(); hacer(); };
 precision();

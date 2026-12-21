@@ -14,3 +14,6 @@ label>input:not([type=checkbox]),label>select{margin-left:6px}
 @media(max-width:820px){.dos{grid-template-columns:minmax(0,1fr)}}
 main>.caja:first-child{margin-top:20px}
 #consulta{flex:1 1 260px}#resultados{list-style:none;padding:0}#resultados h3{font-weight:600;line-height:1.4}.claves{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:.95rem}.claves span,mark{padding:1px 8px;border-radius:6px;border:1px solid var(--linea)}mark{background:var(--acento);color:#22180a;border-color:var(--acento)}#lista-terminos{columns:3 180px}summary{cursor:pointer;min-height:28px}#precision{max-width:640px}
+.texto{max-width:72ch}.pasos li,ul.texto li{margin-bottom:8px}.temas{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 16px;align-items:start}
+.barras{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:12px}.barras li{display:grid;grid-template-columns:1fr auto;gap:4px 12px}.barras b{font-variant-numeric:tabular-nums;grid-area:1/2}.riel{grid-column:1/-1;height:10px;background:var(--linea);border-radius:0 4px 4px 0}.riel>span{display:block;height:100%;background:var(--enlace);border-radius:0 4px 4px 0}
+@media(max-width:480px){.desliza table{font-size:.86rem}.desliza th,.desliza td{padding:6px 4px}}

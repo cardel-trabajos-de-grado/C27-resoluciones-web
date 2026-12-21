@@ -18,6 +18,8 @@ Encuentra resoluciones de la Universidad del Valle por la cercanía de significa
 - **Búsqueda.** La consulta se amplía con los términos que el modelo considera parecidos. Se busca en las palabras clave de 260 resoluciones.
 - **Tres modelos.** Son los que entrenaron los autores: Word2VCbow, Word2VSkip y Word2V.
 - **Votos.** Cada resultado se puede marcar como útil o no. Con eso se calcula la precisión de cada modelo, como en el trabajo.
+- **El trabajo, en pestañas.** El problema, cómo se hizo y los resultados, con las cifras del documento de grado.
+- **Temas.** Los seis que identificaron los autores. Cada subtema abre su búsqueda.
 
 ## Cómo funciona
 
@@ -34,6 +36,10 @@ Los vectores se guardan con un byte por componente. Las pruebas comparan los res
 - **Nombres de personas.** Se quitaron del vocabulario y de las palabras clave. Los homenajes aparecen como "Reconocimiento a una persona". Dos cátedras y un plan de becas conservan su nombre oficial.
 - **Errores de lectura.** Algunas palabras mal reconocidas se corrigieron. En trece resoluciones el asunto es ilegible.
 - **Votos.** Quedan en el navegador de cada persona.
+
+## Nota sobre las cifras
+
+El documento habla de 3000 modelos por variante. El código y las hojas de cálculo dan 2800, y esa es la cifra que usa la página.
 
 ## Cómo ejecutarla
 
