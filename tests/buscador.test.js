@@ -11,7 +11,7 @@ for (const m of Object.keys(MODELOS)) test(`${m}: los vectores compactos dan los
     for (const [p, s] of esperado) if (t.has(p)) assert.ok(Math.abs(t.get(p) - s) < 0.01, p);
   }
 });
-test("son 260 resoluciones y cada una tiene palabras clave", () => { assert.equal(documentos.length, 260); assert.ok(documentos.every((d) => d.claves.length)); });
+test("son 260 resoluciones, cada una con asunto y palabras clave", () => { assert.equal(documentos.length, 260); assert.ok(documentos.every((d) => d.asunto.trim() && d.claves.length)); });
 test("las palabras escritas van primero y se pueden quitar", () => {
   const w = modelo("word2vec"), con = buscar(w, documentos, "matrícula"), sin = buscar(w, documentos, "matrícula", { propias: false });
   assert.ok(con.resultados[0].terminos.includes("matricula")); assert.ok(sin.resultados.every((r) => !r.terminos.includes("matricula")));

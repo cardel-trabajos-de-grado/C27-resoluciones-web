@@ -34,7 +34,7 @@ Los vectores se guardan con un byte por componente. Las pruebas comparan los res
 - **Umbral.** Aquí cada término se compara con su propia similitud. El original la leía de otra lista.
 - **Palabras de la consulta.** También se buscan, y van primero. Se puede desactivar.
 - **Nombres de personas.** Se quitaron del vocabulario y de las palabras clave. Los homenajes aparecen como "Reconocimiento a una persona". Dos cátedras y un plan de becas conservan su nombre oficial.
-- **Errores de lectura.** Algunas palabras mal reconocidas se corrigieron. En trece resoluciones el asunto es ilegible.
+- **Errores de lectura.** Algunas palabras mal reconocidas se corrigieron. Trece resoluciones aparecían sin asunto y se volvieron a leer. En RCA-027(4), RCA-134(4) y RCS-054(1) el documento no trae uno, y en RCS-018(2) es muy general. En esas cuatro se resumió lo que resuelven.
 - **Votos.** Quedan en el navegador de cada persona.
 
 ## Nota sobre las cifras

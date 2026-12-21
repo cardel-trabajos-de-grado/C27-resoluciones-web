@@ -19,7 +19,7 @@ function tarjeta({ documento: d, terminos }) {
   const claves = [...d.claves].sort((a, b) => esta(b) - esta(a)).slice(0, 8);
   const voto = crear("span", { className: "fila voto" }, "¿Le sirvió?", ...[["si", "Sí"], ["no", "No"]].map(([v, t]) => { const b = boton(t, () => votar(k, v, voto)); b.dataset.v = v; b.setAttribute("aria-label", `${t}, ${d.nombre}`); return b; }));
   marcar(k, voto);
-  return crear("li", { className: "caja" }, crear("h3", {}, d.asunto || "Asunto ilegible en el documento escaneado"),
+  return crear("li", { className: "caja" }, crear("h3", {}, d.asunto || "Sin asunto"),
     crear("p", { className: "suave" }, "Archivo: ", crear("a", { href: enlacePDF(d.nombre) }, d.nombre + ".pdf")),
     crear("p", { className: "claves" }, ...claves.map((c) => crear(esta(c) ? "mark" : "span", {}, c.texto))), voto);
 }
